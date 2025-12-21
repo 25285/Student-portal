@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Student Portal</div>
+      <nav class="sidebar-nav">
+        <a class="nav-link active" href="#">
+          <span class="nav-icon">🏠</span> <span>Home</span>
+        </a>
+        <a class="nav-link" href="#">
+          <span class="nav-icon">📊</span> <span>Results</span>
+        </a>
+        <a class="nav-link" href="#" onclick="logout()">
+          <span class="nav-icon">🚪</span> <span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="row">
+        <div class="col col-main">
+          <div class="welcome">
+            <h1>Welcome back, <span id="dash_name_header">Student</span>! 👋</h1>
+            <p>Here's what's happening with your studies today.</p>
+          </div>
+
+          <div class="card profile-card">
+            <div class="profile-avatar">
+              <img src="https://via.placeholder.com/80" alt="Profile" />
+            </div>
+            <div class="profile-info">
+              <h2 id="dash_name_card">Loading Name...</h2>
+              <p class="profile-meta">
+                ID: <span id="dash_roll">...</span> | 
+                <span class="profile-link" id="dash_branch">...</span>
+              </p>
+              <p class="profile-desc" id="dash_year">...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-side">
+          <div class="card attendance-card">
+            <div class="attendance-circle">
+              <div class="attendance-inner">
+                <span class="attendance-value">87%</span>
+                <span class="attendance-label">Attendance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="row row-gap">
+        <div class="col col-main">
+          <div class="card">
+            <div class="card-header">
+              <h3>Skills &amp; Competencies</h3>
+            </div>
+            <div class="chips">
+              <div class="chip"><span>Python</span></div>
+              <div class="chip"><span>Data Structures</span></div>
+              <div class="chip"><span>Web Dev</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col col-side side-stack">
+          <div class="card gpa-card">
+            <div class="card-header"><span class="card-title">GPA</span></div>
+            <div class="gpa-value">3.85</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
