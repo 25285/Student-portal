@@ -7,8 +7,8 @@ import os
 app = Flask(__name__, static_url_path='', static_folder='.')
 
 # --- CONFIGURATION ---
-SENDER_EMAIL = "brothersreddy2009@gmail.com"  
-SENDER_PASSWORD = "kdof usmf xbnh epmu" # Google App Password
+SENDER_EMAIL = os.getenv('BREVO_SENDER_EMAIL', 'noreply@yourapp.com')
+BREVO_API_KEY = os.getenv('BREVO_API_KEY', 'your-brevo-api-key')  # Brevo SMTP Key
 
 # TEMPORARY STORAGE FOR OTPS
 otp_storage = {} 
@@ -51,9 +51,9 @@ def send_otp():
     otp_storage[roll_input] = otp 
     
     try:
-        server = smtplib.SMTP('smtp.gmail.com', 587)
+        server = smtplib.SMTP('smtp-relay.brevo.com', 587)
         server.starttls()
-        server.login(SENDER_EMAIL, SENDER_PASSWORD)
+server.login(SENDER_EMAIL, BREVO_API_KEY)
         
         msg = f"Subject: Login OTP\n\nYour code is: {otp}"
         server.sendmail(SENDER_EMAIL, registered_email, msg)
@@ -104,4 +104,5 @@ def verify_otp():
         return jsonify({"success": False, "message": "Session expired. Please request a new OTP."})
 
 if __name__ == '__main__':
+
     app.run(debug=True)
