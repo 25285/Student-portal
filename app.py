@@ -98,11 +98,8 @@ def verify_otp():
             
             except Exception as e:
                 return jsonify({"success": False, "message": f"Data Error: {str(e)}"}), 500
-        else:
-            return jsonify({"success": False, "message": "Invalid OTP. Please try again."})
-    else:
-        return jsonify({"success": False, "message": "Session expired. Please request a new OTP."})
 
 if __name__ == '__main__':
 
     app.run(debug=True)
+
