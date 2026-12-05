@@ -46,7 +46,7 @@
     <div id="otpSection" class="hidden-section">
         <div class="input-container" style="margin-top: 1.5rem;">
             <label for="otpInput">Enter Verification Code</label>
-            <input type="text" id="otpInput" placeholder="Enter the 4-digit code" maxlength="4">
+            <input type="text" id="otpInput" placeholder="Enter the 6-digit code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}">
             </div>
         <button type="button" id="verifyBtn" class="primary-btn" style="background-color: #10b981;">Verify & Login</button>
             </div>

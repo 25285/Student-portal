@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     // Initialize Icons
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
@@ -69,7 +69,11 @@ document.addEventListener("DOMContentLoaded", () => {
         // Verify OTP
         if (verifyBtn) {
             verifyBtn.addEventListener('click', async () => {
-                const otpValue = document.getElementById('otpInput').value;
+                const otpValue = document.getElementById('otpInput').value.trim();
+                if (!/^[0-9]{6}$/.test(otpValue)) {
+                    alert("Enter the six-digit code.");
+                    return;
+                }
                 const rollValue = rollInput.value;
 
                 verifyBtn.innerText = "Verifying...";
@@ -83,8 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     const data = await response.json();
 
                     if (data.success) {
-                        // *** SAVE DATA TO MEMORY ***
-                        localStorage.setItem("studentUser", JSON.stringify(data.user));
+
                         
                         alert("LOGIN SUCCESSFUL!");
                         window.location.href = "dashboard.html"; 
@@ -107,15 +110,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (dashboardHeader) {
         // We are on the Dashboard Page
-        const userDataJSON = localStorage.getItem("studentUser");
-
-        if (!userDataJSON) {
-            alert("Session expired. Please login again.");
-            window.location.href = "index.html";
+        let user;
+        try {
+            const response = await fetch("/api/me");
+            if (response.status === 401) {
+                window.location.replace("/");
+                return;
+            }
+            if (!response.ok) throw new Error("Profile unavailable");
+            user = (await response.json()).user;
+        } catch {
+            alert("Could not load your session. Please sign in again.");
+            window.location.replace("/");
             return;
         }
-
-        const user = JSON.parse(userDataJSON);
 
         // Inject Data into HTML (using the IDs)
         if(dashboardHeader) dashboardHeader.innerText = user.name.split(" ")[0]; // First name
@@ -144,7 +152,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-function logout() {
-    localStorage.removeItem("studentUser");
-    window.location.href = "index.html";
+async function logout() {
+    try {
+        const response = await fetch("/logout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}"
+        });
+        if (!response.ok) throw new Error("Sign-out failed");
+        window.location.replace("/");
+    } catch {
+        alert("Could not sign out. Please retry.");
+    }
 }
